@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Фото на печать · Print Desk</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #16332f;
+        background: #f4f4ef;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 26px 26px 40px;
+      }
+      header,
+      .line,
+      .actions,
+      .file,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .line {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #125748;
+        display: grid;
+        place-items: center;
+      }
+      .logo:before {
+        content: '';
+        width: 16px;
+        height: 13px;
+        border: 2px solid white;
+        border-radius: 3px;
+        background: radial-gradient(circle, #ffc879 3px, transparent 4px);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 40px);
+        letter-spacing: -0.05em;
+        line-height: 1.15;
+        margin: 23px 0 7px;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.03em;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      p,
+      small,
+      footer {
+        color: #516762;
+      }
+      small {
+        font-size: 13px;
+      }
+      header .actions {
+        flex-wrap: wrap;
+      }
+      strong {
+        font-weight: 700;
+      }
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1.52fr 1fr;
+        align-items: start;
+        margin: 21px 0;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      section,
+      aside {
+        border: 1px solid #d5ded8;
+        border-radius: 19px;
+        background: white;
+        min-width: 0;
+      }
+      section,
+      .body {
+        padding: 18px;
+      }
+      section + section {
+        margin-top: 14px;
+      }
+      aside {
+        overflow: hidden;
+        position: sticky;
+        top: 10px;
+      }
+      button,
+      input,
+      textarea,
+      select,
+      .button {
+        font: inherit;
+        color: inherit;
+        background: white;
+        border: 1px solid #b8c9c0;
+        border-radius: 9px;
+        min-height: 41px;
+        padding: 8px 11px;
+        min-width: 0;
+      }
+      button,
+      .button {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      button:hover,
+      .button:hover {
+        background: #edf6f1;
+      }
+      button:disabled,
+      .button:has(:disabled) {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .primary {
+        color: white;
+        background: #125748;
+        border-color: #125748;
+      }
+      .primary:hover {
+        background: #08382f;
+      }
+      .subtle {
+        background: none;
+        border-color: transparent;
+        color: #375d54;
+      }
+      :focus-visible,
+      .button:focus-within {
+        outline: 3px solid #cb7424;
+        outline-offset: 2px;
+      }
+      .hide {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        min-height: 0;
+        padding: 0;
+        pointer-events: none;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        margin-top: 4px;
+        font-size: 16px;
+        font-weight: 450;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 650;
+        min-width: 0;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+        line-height: 1.5;
+      }
+      details {
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        color: #115547;
+        font-size: 14px;
+        font-weight: 650;
+        padding: 5px 0;
+      }
+      .step {
+        font: 700 13px system-ui;
+        color: #135847;
+        background: #e1f1e7;
+        border-radius: 9px;
+        padding: 5px 9px;
+      }
+      #list {
+        max-height: 260px;
+        overflow: auto;
+        margin-top: 12px;
+      }
+      .file {
+        padding: 7px 2px;
+        border-top: 1px solid #e5e9e5;
+        font-size: 14px;
+      }
+      .file b {
+        min-width: 32px;
+        text-align: center;
+      }
+      .file span {
+        overflow-wrap: anywhere;
+        flex: 1;
+      }
+      .file canvas,
+      .tile {
+        height: 38px;
+        width: 44px;
+        border-radius: 6px;
+        object-fit: cover;
+        background: #f7ecda;
+        color: #855522;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 750;
+      }
+      .remove {
+        color: #94432c;
+        font-size: 19px;
+        background: none;
+        border-color: transparent;
+        min-width: 38px;
+        min-height: 38px;
+        padding: 4px;
+      }
+      .row {
+        align-items: flex-end;
+        margin-top: 11px;
+        gap: 8px;
+      }
+      .ids {
+        flex: 1.6;
+      }
+      .format {
+        flex: 1.1;
+      }
+      .qty {
+        flex: 0.6;
+      }
+      .group {
+        padding: 0 0 10px;
+        border-bottom: 1px solid #e4e9e6;
+      }
+      .group p {
+        font-size: 13px;
+        margin: 6px 0 0;
+        font-weight: 600;
+      }
+      #add {
+        width: 100%;
+        margin: 12px 0;
+        border-style: dashed;
+      }
+      #prices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 8px 0;
+      }
+      .price {
+        display: flex;
+        gap: 5px;
+      }
+      .price label {
+        flex: 1;
+      }
+      #prices input {
+        padding: 7px;
+      }
+      #rate {
+        margin-top: 12px;
+        background: #f1f5f0;
+        padding: 7px 11px;
+        border-radius: 10px;
+      }
+      .band {
+        padding: 18px 20px;
+        background: #104c40;
+        color: #fff;
+      }
+      .band p {
+        color: #ceebe0;
+        font-weight: 500;
+      }
+      .amount {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+        margin: 3px 0;
+      }
+      #lines > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: #edfff8;
+        font-size: 14px;
+        padding-top: 9px;
+        border-top: 1px solid #ffffff3d;
+        margin-top: 10px;
+      }
+      #lines b {
+        white-space: nowrap;
+      }
+      #draft {
+        font-size: 14px;
+        background: #f9faf7;
+        min-height: 162px;
+      }
+      .wide {
+        width: 100%;
+        margin-top: 10px;
+      }
+      .actions {
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .body .actions {
+        margin: 8px 0;
+      }
+      .body .actions > * {
+        flex: 1;
+      }
+      .warn {
+        background: #fff0d6;
+        color: #77421b;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        white-space: pre-line;
+      }
+      .bad,
+      #errors {
+        color: #9d321e;
+      }
+      #errors {
+        font-size: 14px;
+        margin: 6px 0;
+        overflow-wrap: anywhere;
+      }
+      input[aria-invalid='true'] {
+        border: 2px solid #bb4723;
+      }
+      [hidden],
+      :empty:is(#errors, #status, #info, #feedback, #notice) {
+        display: none !important;
+      }
+      .space {
+        margin-top: 9px;
+      }
+      #status {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        font-size: 14px;
+      }
+      @media (max-width: 900px) {
+        main {
+          max-width: 660px;
+          padding: 15px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        aside {
+          position: static;
+        }
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 13px 11px;
+        }
+        .row {
+          display: grid;
+          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 38px;
+        }
+        .ids {
+          grid-column: 1/-1;
+        }
+        section,
+        .body {
+          padding: 14px;
+        }
+        .line {
+          gap: 7px;
+        }
+        .brand {
+          width: 100%;
+        }
+        .grid {
+          margin: 14px 0;
+        }
+        #prices {
+          grid-template-columns: 1fr;
+        }
+        .actions {
+          gap: 4px;
+        }
+        header button,
+        header .button {
+          padding: 7px 9px;
+        }
+        h1 {
+          margin-top: 14px;
+        }
+        .file {
+          gap: 6px;
+        }
+        .file b {
+          min-width: 24px;
+        }
+        .amount {
+          font-size: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><i class="logo"></i> PRINT DESK</div>
+        <div class="actions">
+          <button id="sample">Пример</button
+          ><label class="button"
+            >Открыть JSON<input
+              type="file"
+              id="load"
+              class="hide"
+              accept=".json,application/json" /></label
+          ><button class="subtle" id="reset">Новый заказ</button>
+        </div>
+      </header>
+      <h1>Фото на печать</h1>
+      <p>Соберите заказ по именам файлов. Фото остаются на устройстве.</p>
+      <div id="feedback" role="alert" class="warn"></div>
+      <div class="grid">
+        <div>
+          <section>
+            <div class="line">
+              <h2><span class="step">1</span> Снимки</h2>
+              <label class="button primary"
+                >＋ Выбрать фото<input
+                  id="photos"
+                  class="hide"
+                  type="file"
+                  multiple
+                  accept="image/jpeg,image/png,image/webp"
+              /></label>
+            </div>
+            <p class="space">
+              <small>JPEG, PNG или WebP до 40 МиБ. Сверяем содержимое выбранных файлов.</small>
+            </p>
+            <details id="manual">
+              <summary>Ввести имена без фотографий</summary>
+              <label
+                >По одному имени в строке, включая расширение<textarea
+                  id="names"
+                  rows="3"
+                  placeholder="IMG_0001.jpg&#10;IMG_0002.jpg"
+                ></textarea></label
+              ><button id="append" class="space">Добавить имена</button>
+            </details>
+            <p id="info" class="space" role="status"></p>
+            <div id="list"></div>
+            <div id="notice" class="warn" role="alert"></div>
+            <button hidden id="ack">Проверил пропуски</button>
+          </section>
+          <section>
+            <div class="line">
+              <h2><span class="step">2</span> Форматы и тираж</h2>
+              <a href="#summary" id="jump" style="color: #125748; font-weight: 650">К итогу ↓</a>
+            </div>
+            <details id="rate">
+              <summary>Прайс · изменить цены и форматы</summary>
+              <p>
+                <small
+                  >Четыре тарифа на заказ. Цены для примера, укажите свои. Изменения действуют на все
+                  группы.</small
+                >
+              </p>
+              <div id="prices"></div>
+            </details>
+            <p class="space">
+              <small
+                >Номера берите из списка выше. Например, 1-3, 5. Для другого размера добавьте группу с
+                теми же номерами.</small
+              >
+            </p>
+            <div id="groups"></div>
+            <button id="add">＋ Добавить группу</button>
+            <label
+              >Пожелания к печати<input
+                id="note"
+                maxlength="160"
+                placeholder="Например, матовая бумага"
+                autocomplete="off"
+            /></label>
+          </section>
+        </div>
+        <aside>
+          <div id="summary" class="band" aria-live="polite">
+            <p id="costTitle">Сумма по прайсу</p>
+            <div id="total" class="amount">…</div>
+            <div id="count"></div>
+            <div id="lines"></div>
+          </div>
+          <div class="body">
+            <p id="errors" role="alert"></p>
+            <div id="noticeFiles" class="warn" hidden></div>
+            <label
+              >Текст заказа<textarea
+                id="draft"
+                rows="9"
+                readonly
+                placeholder="Заполните группы для расчёта"
+              ></textarea>
+            </label>
+            <button class="primary wide" id="copy">Скопировать заказ</button>
+            <div class="actions">
+              <button id="csv">Скачать CSV</button><button id="json">Сохранить JSON</button>
+            </div>
+            <p id="status" role="status"></p>
+            <small
+              >CSV для печати, JSON для продолжения работы. В них есть имена файлов и примечание. В JSON
+              также есть контрольные суммы выбранных фото. Сами снимки приложите отдельно.</small
+            >
+          </div>
+        </aside>
+      </div>
+      <footer>
+        Заказ хранится в памяти этой вкладки. Сохраните JSON до закрытия страницы. Ничего не отправляется
+        в салон автоматически.
+      </footer>
+    </main>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const by = (target, selector) => target.querySelector(selector);
+      const el = (tag, txt = '', cls = '') => {
+        let e = document.createElement(tag);
+        e.className = cls;
+        e.textContent = txt;
+        return e;
+      };
+      const check = (condition, message) => {
+        if (!condition) throw Error(message);
+      };
+      const MAX = 500,
+        GROUPS = 60;
+      const rates = () => [
+        ['10×15', '19,90'],
+        ['13×18', '32'],
+        ['15×21', '45,50'],
+        ['20×30', '95'],
+      ];
+      const money = (k) =>
+        Math.floor(k / 100).toLocaleString('ru-RU') + ',' + String(k % 100).padStart(2, '0') + ' ₽';
+      const plain = (k) => Math.floor(k / 100) + ',' + String(k % 100).padStart(2, '0');
+      const key = (s) => s.normalize('NFC').toLowerCase();
+      let files = [],
+        previews = new Map(),
+        ready = null,
+        changing = false,
+        revision = 0,
+        next = 1,
+        dirty = false;
+      function numbers(s) {
+        const ids = new Set();
+        for (const part of s.split(/[,;]/)) {
+          const m = part.trim().match(/^(\d{1,4})(?:\s*[-–]\s*(\d{1,4}))?$/);
+          if (!m || !+m[1] || +(m[2] || m[1]) < +m[1])
+            throw Error('Введите номера от 1 до 9999, например 1-3, 5');
+          for (let n = +m[1]; n <= +(m[2] || m[1]); n++) {
+            if (ids.has(n)) throw Error('№' + n + ' повторяется в группе');
+            ids.add(n);
+            check(ids.size <= MAX, 'Максимум 500 снимков');
+          }
+        }
+        return [...ids];
+      }
+      function sizeOf(s) {
+        const t = s
+          .trim()
+          .replace(/\s*[xх×*]\s*/gi, '×')
+          .replace(/,/g, '.');
+        if (!/^\d{1,3}(\.\d{1,2})?×\d{1,3}(\.\d{1,2})?$/.test(t)) return '';
+        const pair = t.split('×').map(Number);
+        return pair.every((n) => n > 0)
+          ? pair
+              .sort((a, b) => a - b)
+              .join('×')
+              .replace(/\./g, ',')
+          : '';
+      }
+
+      function nameOK(n) {
+        return (
+          typeof n === 'string' &&
+          n.trim() === n &&
+          n.length <= 180 &&
+          !/[\\/\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(n) &&
+          /^.+\.(?:jpe?g|png|webp)$/i.test(n)
+        );
+      }
+      function price(s) {
+        check(/^\d{1,5}([.,]\d{1,2})?$/.test(s), 'Цена от 0,01 до 99 999,99 ₽');
+        const [rub, k = ''] = s.replace(',', '.').split('.');
+        const n = Number(rub) * 100 + Number(k.padEnd(2, '0'));
+        check(n > 0, 'Цена должна быть больше нуля');
+        return n;
+      }
+      function calculate(order) {
+        const { photos, prices, groups, note } = order;
+        check(
+          order.version === 1 &&
+            Array.isArray(photos) &&
+            photos.length <= MAX &&
+            Array.isArray(prices) &&
+            prices.length === 4 &&
+            Array.isArray(groups) &&
+            groups.length >= 1 &&
+            groups.length <= GROUPS,
+          'Неверная структура заказа',
+        );
+        check(
+          typeof note === 'string' &&
+            note.length <= 160 &&
+            !/[\x00-\x1f\x7f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(note),
+          'Проверьте примечание',
+        );
+        const ids = new Map(),
+          names = new Set(),
+          hashes = new Set(),
+          used = new Set(),
+          pairs = new Set(),
+          sizes = new Set();
+        for (const f of photos) {
+          check(
+            Number.isInteger(f.id) &&
+              f.id > 0 &&
+              f.id <= 9999 &&
+              !ids.has(f.id) &&
+              nameOK(f.name) &&
+              !names.has(key(f.name)),
+            'Проверьте номера и имена файлов',
+          );
+          check(
+            f.hash === null ||
+              (typeof f.hash === 'string' && /^[a-f0-9]{64}$/.test(f.hash) && !hashes.has(f.hash)),
+            'Повтор или ошибка контрольной суммы',
+          );
+          hashes.add(f.hash);
+          names.add(key(f.name));
+          ids.set(f.id, f);
+        }
+        const tariffs = prices.map((p, i) => {
+          check(
+            Array.isArray(p) &&
+              p.length === 2 &&
+              p.every((v) => typeof v === 'string' && v.length <= 18),
+            'Проверьте прайс',
+          );
+          const format = sizeOf(p[0]);
+          check(
+            format && !sizes.has(format),
+            'Прайс, строка ' + (i + 1) + '. Проверьте размер или повтор формата',
+          );
+          sizes.add(format);
+          return { format, unit: price(p[1]) };
+        });
+        const lines = [],
+          totals = new Map(),
+          summaries = [];
+        let prints = 0,
+          total = 0;
+        for (const [i, g] of groups.entries()) {
+          const where = 'Группа ' + (i + 1) + '. ';
+          check(Number.isInteger(g.rate) && tariffs[g.rate], where + 'Выберите формат');
+          check(
+            typeof g.copies === 'string' && /^[1-9]\d{0,2}$/.test(g.copies),
+            where + 'Копий от 1 до 999, только целые числа',
+          );
+          check(
+            typeof g.ids === 'string' && g.ids.trim() && g.ids.length <= 3000,
+            where + 'Введите номера из списка снимков',
+          );
+          let list;
+          try {
+            list = numbers(g.ids);
+          } catch (e) {
+            throw Error(where + e.message);
+          }
+          const { format, unit } = tariffs[g.rate],
+            qty = Number(g.copies);
+          for (const id of list) {
+            check(ids.has(id), where + 'В списке нет снимка №' + id);
+            const pair = id + '|' + format;
+            check(
+              !pairs.has(pair),
+              where + '№' + id + ' уже есть в ' + format + '. Измените число копий в первой группе.',
+            );
+            used.add(id);
+            pairs.add(pair);
+            lines.push({ id, name: ids.get(id).name, format, qty, unit, amount: qty * unit });
+          }
+          const n = list.length * qty;
+          prints += n;
+          total += n * unit;
+          totals.set(format, (totals.get(format) || 0) + n);
+          summaries.push({ format, unit, n, amount: n * unit });
+        }
+        check(Number.isSafeInteger(total), 'Слишком большая сумма');
+        const missing = photos.filter((f) => !used.has(f.id));
+        check(
+          !missing.length,
+          'Без группы остались № ' +
+            missing
+              .slice(0, 8)
+              .map((f) => f.id)
+              .join(', ') +
+            '. Добавьте их или уберите из списка.',
+        );
+        return { lines, totals, summaries, prints, total };
+      }
+      function snapshot() {
+        return {
+          version: 1,
+          photos: files.map(({ id, name, hash }) => ({ id, name, hash })),
+          prices: [...$('prices').children].map((r) =>
+            [...r.querySelectorAll('input')].map((e) => e.value.trim()),
+          ),
+          groups: [...$('groups').children].map((r) => ({
+            ids: by(r, '.numbers').value.trim(),
+            rate: by(r, 'select').selectedIndex,
+            copies: by(r, '.copies').value.trim(),
+          })),
+          note: $('note').value.trim(),
+        };
+      }
+      function rowText(line) {
+        return (
+          '№' +
+          line.id +
+          '  ' +
+          line.name +
+          ' · ' +
+          line.format +
+          ' см · ' +
+          line.qty +
+          ' × ' +
+          money(line.unit) +
+          ' = ' +
+          money(line.amount)
+        );
+      }
+      function update() {
+        revision++;
+        ready = null;
+        $('status').textContent = '';
+        $('lines').replaceChildren();
+        $('draft').value = '';
+        $('total').textContent = '…';
+        $('count').textContent = '';
+        $('errors').textContent = '';
+        for (const id of ['copy', 'csv', 'json']) $(id).disabled = true;
+        const missing = files.filter((f) => !previews.has(f.id)).length;
+        $('noticeFiles').hidden = !missing;
+        $('noticeFiles').textContent =
+          'Без проверки в этой вкладке: ' +
+          missing +
+          '. Выберите исходники для сверки или проверьте имена вручную.';
+        const order = snapshot();
+        $('costTitle').textContent =
+          JSON.stringify(order.prices) === JSON.stringify(rates())
+            ? 'Сумма по примерным ценам'
+            : 'Сумма по прайсу';
+        $('jump').textContent = 'К итогу ↓';
+        const nodes = [...$('groups').children];
+        nodes.forEach((r, i) => {
+          const select = by(r, 'select');
+          order.prices.forEach((p, k) => {
+            select.options[k].textContent = sizeOf(p[0]) || 'Размер ' + (k + 1);
+          });
+          by(r, '.remove').disabled = nodes.length === 1;
+          by(r, 'p').textContent = '';
+          const c = by(r, '.copies');
+          c.setAttribute('aria-invalid', !/^[1-9]\d{0,2}$/.test(c.value.trim()));
+        });
+        $('add').disabled = nodes.length >= GROUPS;
+        if (changing) return;
+        try {
+          check(files.length, 'Добавьте фото или введите имена.');
+          const a = calculate(order);
+          a.summaries.forEach(
+            (s, i) =>
+              (by(nodes[i], 'p').textContent =
+                s.n + ' шт. × ' + money(s.unit) + ' = ' + money(s.amount)),
+          );
+          check($('ack').hidden, 'Проверьте пропущенные файлы перед выгрузкой.');
+          $('total').textContent = money(a.total);
+          $('count').textContent = files.length + ' фото · ' + a.prints + ' отпечатков';
+          $('jump').textContent = money(a.total) + ' ↓';
+          for (const [format, n] of a.totals) {
+            const line = el('div');
+            line.append(
+              el('span', format + ' см · ' + n + ' шт.'),
+              el('b', money(n * a.summaries.find((t) => t.format === format).unit)),
+            );
+            $('lines').append(line);
+          }
+          $('draft').value = [
+            'Заказ на фотопечать',
+            ...a.lines.map(rowText),
+            'Итого ' + $('count').textContent + ' · ' + money(a.total),
+            order.note ? 'Пожелания: ' + order.note : '',
+          ]
+            .filter(Boolean)
+            .join('\n');
+          ready = { order, ...a };
+          for (const id of ['copy', 'csv', 'json']) $(id).disabled = false;
+        } catch (e) {
+          $('errors').textContent = e.message;
+        }
+      }
+      function field(name, cls, value, limit, mode) {
+        const l = el('label', name, cls),
+          i = el('input');
+        i.value = value;
+        i.autocomplete = 'off';
+        i.maxLength = limit;
+        i.inputMode = mode || 'text';
+        l.append(i);
+        return l;
+      }
+      function removeButton(label, action) {
+        const b = el('button', '×', 'remove');
+        b.setAttribute('aria-label', label);
+        b.title = label;
+        b.onclick = action;
+        return b;
+      }
+      function group(g = { ids: '', rate: 0, copies: '1' }) {
+        const r = el('div', '', 'group'),
+          row = el('div', '', 'row');
+        const ids = field('Номера фото', 'ids', g.ids, 3000);
+        by(ids, 'input').className = 'numbers';
+        by(ids, 'input').placeholder = '1-3, 5';
+        const rate = el('label', 'Формат', 'format'),
+          select = el('select');
+        for (let i = 0; i < 4; i++) select.add(new Option(''));
+        select.selectedIndex = g.rate;
+        rate.append(select);
+        const copies = field('Копий', 'qty', g.copies, 8, 'numeric');
+        by(copies, 'input').className = 'copies';
+        row.append(
+          ids,
+          rate,
+          copies,
+          removeButton('Удалить группу', () => {
+            r.remove();
+            dirty = true;
+            update();
+          }),
+        );
+        r.append(row, el('p'));
+        $('groups').append(r);
+        return r;
+      }
+      function displayFiles() {
+        $('list').replaceChildren();
+        for (const f of files) {
+          const row = el('div', '', 'file');
+          row.append(
+            el('b', '№' + f.id),
+            previews.get(f.id) || el('div', f.hash ? 'SHA' : 'Имя', 'tile'),
+            el('span', f.name),
+            removeButton('Убрать ' + f.name, () => drop(f.id)),
+          );
+          $('list').append(row);
+        }
+      }
+      function drop(id) {
+        const changes = [];
+        try {
+          for (const input of document.querySelectorAll('.numbers')) {
+            if (!input.value.trim()) continue;
+            const old = numbers(input.value);
+            if (old.includes(id)) changes.push([input, old.filter((v) => v !== id).join(', ')]);
+          }
+        } catch {
+          $('feedback').textContent = 'Сначала исправьте номера в группах.';
+          return;
+        }
+        if (changes.length && !confirm('Убрать №' + id + ' из списка и всех форматов?')) return;
+        for (const [input, text] of changes) {
+          if (!text && $('groups').children.length > 1) input.closest('.group').remove();
+          else input.value = text;
+        }
+        files = files.filter((f) => f.id !== id);
+        previews.delete(id);
+        displayFiles();
+        dirty = true;
+        $('feedback').textContent = '';
+        $('info').textContent = '';
+        update();
+      }
+      function restore(o) {
+        files = o.photos.map(({ id, name, hash }) => ({ id, name, hash }));
+        next = Math.max(0, ...files.map((f) => f.id)) + 1;
+        previews.clear();
+        $('note').value = o.note;
+        $('prices').replaceChildren();
+        $('groups').replaceChildren();
+        for (const [size, cost] of o.prices) {
+          const r = el('div', '', 'price');
+          r.append(field('Размер', '', size, 18), field('Цена, ₽', '', cost, 18, 'decimal'));
+          $('prices').append(r);
+        }
+        o.groups.forEach(group);
+        $('ack').hidden = true;
+        $('manual').open = false;
+        $('rate').open = false;
+        $('names').value = '';
+        for (const id of ['feedback', 'info', 'notice']) $(id).textContent = '';
+        displayFiles();
+        update();
+        dirty = files.length > 0;
+      }
+      const empty = () => ({
+        version: 1,
+        photos: [],
+        prices: rates(),
+        groups: [{ ids: '', copies: '1', rate: 0 }],
+        note: '',
+      });
+      const example = () => ({
+        ...empty(),
+        photos: ['lake.jpg', 'bridge.jpg', 'dawn.jpg', 'park.jpg'].map((name, i) => ({
+          id: i + 1,
+          name,
+          hash: null,
+        })),
+        groups: [
+          { ids: '1-3', rate: 0, copies: '1' },
+          { ids: '4', rate: 0, copies: '3' },
+          { ids: '2', rate: 2, copies: '2' },
+        ],
+        note: 'Матовая бумага',
+      });
+
+      function replaceOrder(o) {
+        if (
+          (dirty || $('names').value.trim()) &&
+          !confirm('Заменить текущий заказ и прайс? Сохранённые файлы останутся на диске.')
+        )
+          return false;
+        restore(o);
+        return true;
+      }
+      function lock(on) {
+        changing = on;
+        document
+          .querySelectorAll('main button,main input,main select,main textarea')
+          .forEach((e) => (e.disabled = on));
+        update();
+      }
+      async function inspect(file) {
+        check(file.size > 0 && file.size <= 40 * 1024 * 1024, 'Проверьте размер файла');
+        check(window.crypto?.subtle, 'Проверка содержимого недоступна в этом браузере');
+        const buffer = await file.arrayBuffer(),
+          bytes = new Uint8Array(buffer);
+        const header = String.fromCharCode(...bytes.slice(0, 12));
+        const match = /\.png$/i.test(file.name)
+          ? header.startsWith('\x89PNG\r\n\x1a\n')
+          : /\.webp$/i.test(file.name)
+            ? header.startsWith('RIFF') && header.slice(8) === 'WEBP'
+            : header.startsWith('\xff\xd8\xff');
+        check(match, 'Содержимое не соответствует расширению');
+        const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buffer)), (n) =>
+          n.toString(16).padStart(2, '0'),
+        ).join('');
+        let image;
+        try {
+          image = await createImageBitmap(file, {
+            resizeWidth: 72,
+            resizeHeight: 72,
+            resizeQuality: 'medium',
+          });
+        } catch {
+          throw Error('Не удалось прочитать изображение');
+        }
+        const canvas = el('canvas');
+        canvas.width = 72;
+        canvas.height = 72;
+        canvas.getContext('2d').drawImage(image, 0, 0);
+        image.close();
+        return { hash, canvas };
+      }
+      async function insert(batch, local) {
+        if (changing || !batch.length) return;
+        $('feedback').textContent = '';
+        if (!$('ack').hidden) {
+          $('notice').scrollIntoView({ block: 'center' });
+          return;
+        }
+        if (batch.length > MAX) {
+          $('feedback').textContent = 'Выберите до 500 файлов за раз.';
+          return;
+        }
+        lock(true);
+        let added = [],
+          verified = 0,
+          warnings = [];
+        try {
+          for (const [i, item] of batch.entries()) {
+            $('info').textContent = 'Проверка ' + (i + 1) + ' из ' + batch.length;
+            const name = local ? item.name : item;
+            try {
+              check(nameOK(name), 'Нужно имя JPEG, PNG или WebP без пути');
+              const same = files.find((f) => key(f.name) === key(name));
+              const { hash, canvas } = local ? await inspect(item) : { hash: null };
+              if (same) {
+                check(local, 'Такое имя уже есть');
+                check(
+                  !same.hash || same.hash === hash,
+                  'Конфликт имени. Байты отличаются, переименуйте новый файл.',
+                );
+                check(!previews.has(same.id), 'Уже добавлен под №' + same.id);
+              }
+              const twin = hash && files.find((f) => f.hash === hash && f !== same);
+              check(
+                !twin,
+                'Такие же байты у №' + twin?.id + ' (' + twin?.name + '). Для тиража измените копии.',
+              );
+              if (same) {
+                same.hash = hash;
+                previews.set(same.id, canvas);
+                verified++;
+                continue;
+              }
+              check(files.length < MAX && next <= 9999, 'Достигнут лимит файлов или номеров');
+              const id = next++;
+              files.push({ id, name, hash });
+              added.push(id);
+              if (canvas) previews.set(id, canvas);
+            } catch (e) {
+              warnings.push(name.slice(0, 90) + ' · ' + e.message);
+            }
+          }
+          if (added.length) {
+            const value = added.length === 1 ? String(added[0]) : added[0] + '-' + added.at(-1);
+            const free = [...document.querySelectorAll('.numbers')].find((v) => !v.value.trim());
+            if (free) free.value = value;
+            else if ($('groups').children.length < GROUPS) group({ ids: value, copies: '1', rate: 0 });
+          }
+          dirty = dirty || !!(added.length || verified);
+          displayFiles();
+          $('info').textContent =
+            'Добавлено: ' +
+            added.length +
+            '. Сверено: ' +
+            verified +
+            '. Пропущено: ' +
+            warnings.length +
+            '.';
+          $('notice').textContent = warnings.join('\n');
+          $('ack').hidden = !warnings.length;
+          if (!local) $('names').value = '';
+        } finally {
+          lock(false);
+        }
+      }
+      $('ack').onclick = () => {
+        $('notice').textContent = '';
+        $('ack').hidden = true;
+        update();
+      };
+      $('photos').onchange = (e) => {
+        const batch = Array.from(e.target.files);
+        e.target.value = '';
+        insert(batch, true);
+      };
+      $('append').onclick = () =>
+        insert(
+          $('names')
+            .value.split(/\r?\n/)
+            .map((x) => x.trim())
+            .filter(Boolean),
+          false,
+        );
+      $('load').onchange = async (e) => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (!file || changing) return;
+        lock(true);
+        try {
+          check(file.size < 1500000, 'Размер JSON больше допустимого');
+          const order = JSON.parse(await file.text());
+          calculate(order);
+          replaceOrder(order);
+        } catch {
+          $('feedback').textContent =
+            'JSON не принят. Проверьте версию, имена, цены и группы. Текущий заказ сохранён.';
+        } finally {
+          lock(false);
+        }
+      };
+      $('add').onclick = () => {
+        dirty = true;
+        const r = group();
+        update();
+        by(r, 'input').focus();
+      };
+      $('reset').onclick = () => {
+        if (
+          (dirty || $('names').value.trim()) &&
+          !confirm('Начать новый заказ? Текущий прайс останется, несохранённый заказ исчезнет.')
+        )
+          return;
+        const prices = snapshot().prices;
+        restore({ ...empty(), prices });
+        dirty = JSON.stringify(prices) !== JSON.stringify(rates());
+      };
+      $('sample').onclick = () => {
+        if (replaceOrder(example()))
+          $('info').textContent = 'Пример. Снимок №2 печатается в двух форматах.';
+      };
+      for (const id of ['note', 'groups', 'prices'])
+        $(id).oninput = () => {
+          dirty = true;
+          update();
+        };
+      $('groups').onchange = update;
+      $('copy').onclick = async () => {
+        if (!ready) return;
+        const rev = revision;
+        try {
+          await navigator.clipboard.writeText($('draft').value);
+          $('status').textContent =
+            rev === revision ? 'Текст скопирован.' : 'Заказ изменился, скопируйте заново.';
+        } catch {
+          if (rev === revision) {
+            $('draft').select();
+            $('status').textContent = 'Скопируйте выделенный текст вручную.';
+          }
+        }
+      };
+      function download(text, type, name) {
+        const url = URL.createObjectURL(new Blob([text], { type })),
+          a = el('a');
+        a.href = url;
+        a.download = name;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+      function csvCell(value) {
+        let s = String(value);
+        if (/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(s)) s = "'" + s;
+        return '"' + s.replaceAll('"', '""') + '"';
+      }
+      $('csv').onclick = () => {
+        if (!ready) return;
+        const rows = [
+          ['Номер', 'Имя файла', 'Формат см', 'Копии', 'Цена руб.', 'Сумма руб.', 'Пожелания'],
+        ];
+        for (const r of ready.lines)
+          rows.push([r.id, r.name, r.format, r.qty, plain(r.unit), plain(r.amount), ready.order.note]);
+        download(
+          '\ufeff' + rows.map((row) => row.map(csvCell).join(';')).join('\r\n') + '\r\n',
+          'text/csv;charset=utf-8',
+          'print-order.csv',
+        );
+      };
+      $('json').onclick = () => {
+        if (ready)
+          download(JSON.stringify(ready.order, null, 2), 'application/json', 'print-order.json');
+      };
+      restore(location.hash === '#example' ? example() : empty());
+    </script>
+  </body>
+</html>

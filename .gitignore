@@ -1,0 +1,13 @@
+*
+!/docs/
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/docs/order-1280.png
+!/docs/order-390.png
+!/example.json
+!/index.html
+!/package-lock.json
+!/package.json
+!/test.cjs
+
